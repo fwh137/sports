@@ -1,494 +1,75 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Good Thing 音源數據觀測儀表板</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #121212;
-            color: #333;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        .song-card {
-            background: #1e1e1e; /* 改為深灰色 */
-            color: #fff;        /* 文字改為白色 */
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.15); /* 調整陰影 */
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap; /* 確保在小螢幕時也能自動適應 */
-}
-        .song-info h2 {
-    margin: 0 0 5px 0;
-    font-size: 24px;
-}
-.song-info p {
-    margin: 0;
-    color: #aaa;
-    font-size: 14px;
-}
 
-/* 新增：中間與右側數據區塊的統一容器 */
-.stats-container {
-    display: flex;
-    align-items: center;
-    gap: 30px; /* 每個方塊之間的間距 */
-}
 
-/* 數據方塊基本設計 */
-.stat-box {
-    text-align: right;
-    min-width: 100px;
-}
-.stat-box .label {
-    font-size: 12px;
-    color: #aaa;
-    margin-bottom: 4px;
-}
-.stat-box .value {
-    font-size: 20px;
-    font-weight: bold;
-}
-.stat-box .change {
-    font-size: 12px;
-    margin-top: 2px;
-}
 
-/* 漲跌顏色控制（音源追榜：排名數字越小越好、收聽越高越好） */
-.up-trend { color: #ff4d4d; }   /* 紅色：排名上升、收聽增加 */
-.down-trend { color: #00e676; } /* 綠色：排名下降、收聽減少 */
-.neutral-trend { color: #aaa; }/* 灰色：維持不變 */
 
-        .chart-card {
-            background: #1e1e1e; /* 改為深灰色 */
-            color: #fff;        /* 文字改為白色 */
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.15); /* 調整陰影 */
-        }
-        .chart-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        .chart-title { font-size: 18px; font-weight: bold; }
-        .btn-group { display: flex; gap: 5px; }
-        .btn {
-            background: #333333;
-            color: #ffffff;
-            border: 1px solid #444444;
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-        .btn.active { background: #00cd3c; color: white; }
-    </style>
-</head>
-<body>
 
-<div class="container">
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101318"><meta name="apple-mobile-web-app-capable" content="yes"><title>CORE / PUSH · 自訂訓練 V2</title>
+<style>
+:root{color-scheme:dark;--bg:#101318;--panel:#1a1e25;--panel2:#222832;--line:#303640;--text:#f4f6f8;--muted:#aab3c0;--accent:#c8f66b;--blue:#8dc9ff;--orange:#ffc078;--danger:#ff9b9b;--shadow:0 12px 36px #0003}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;overscroll-behavior-y:none}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:inherit}button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.45;cursor:default}button{border:0}main{max-width:550px;margin:auto;padding:0 18px calc(104px + env(safe-area-inset-bottom));min-height:100dvh}header{padding:calc(18px + env(safe-area-inset-top)) 0 18px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:19px;font-weight:900;letter-spacing:1.4px}.brand b{color:var(--accent)}.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--muted);font-weight:700}.date{font-size:12px;color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.8px;line-height:1.25}h2{font-size:19px;line-height:1.35}h3{font-size:15px}.muted{color:var(--muted)}.small{font-size:12px}.section{margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}.mode{min-height:110px;text-align:left;padding:12px 9px;border:1px solid var(--line);border-radius:17px;background:var(--panel);display:flex;flex-direction:column;align-items:flex-start;gap:5px}.mode.active{border-color:var(--accent);background:#252f20}.mode .sym{font-size:22px;color:var(--accent);line-height:1.15}.mode strong{font-size:15px}.mode small{font-size:11px;color:var(--muted)}.summary{display:flex;gap:10px;align-items:center;margin-top:12px}.summary>div{flex:1}.big{font-size:26px;font-weight:800;letter-spacing:-.8px;font-variant-numeric:tabular-nums}.setting{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.setting:last-child{border-bottom:0;padding-bottom:0}.setting:first-child{padding-top:0}.step{display:flex;align-items:center;gap:9px;flex-shrink:0}.step button,.iconbtn{width:40px;height:40px;border-radius:12px;background:var(--panel2);font-size:22px;display:grid;place-items:center}.step output{min-width:51px;text-align:center;font-weight:750;font-variant-numeric:tabular-nums}.switch{width:49px;height:28px;border-radius:30px;background:#424b58;padding:3px;display:flex;align-items:center;flex-shrink:0}.switch:after{content:"";width:22px;height:22px;background:#e8edf3;border-radius:50%;transition:transform .15s}.switch[aria-checked=true]{background:var(--accent)}.switch[aria-checked=true]:after{transform:translateX(21px);background:#172012}.exercise{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0;padding-bottom:0}.exercise:first-child{padding-top:0}.num{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:var(--panel2);font-weight:700;color:var(--accent);flex-shrink:0}.exercise .desc{flex:1;min-width:0}.tag{font-size:11px;color:var(--muted);white-space:nowrap}.primary,.secondary,.ghost{min-height:50px;border-radius:15px;padding:12px 15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}.primary{background:var(--accent);color:#172012}.secondary{background:var(--panel2);border:1px solid var(--line)}.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.full{width:100%}.actions{display:flex;gap:10px}.actions>*{flex:1}.start{margin-top:17px;font-size:17px}.nav{position:fixed;bottom:0;left:0;right:0;background:#151920f5;border-top:1px solid var(--line);backdrop-filter:blur(14px);padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5}.nav-inner{max-width:550px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nav button{background:transparent;color:var(--muted);border-radius:12px;padding:7px 0;display:grid;justify-items:center;gap:2px;font-size:11px}.nav button[aria-current=page]{color:var(--accent);background:#252e24}.nav svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.view[hidden], [hidden]{display:none!important}.timer-top{display:flex;justify-content:space-between;align-items:center}.phase{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:1px}.phase:before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}.timer-card{text-align:center;margin-top:17px;padding:22px 15px}.timer-card.rest .phase{color:var(--blue)}.timer-card.warm .phase{color:var(--orange)}.timer-card h1{margin-top:9px;min-height:40px}.ring{position:relative;width:min(76vw,285px);aspect-ratio:1;margin:20px auto 12px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:8}.track{stroke:var(--panel2)}.arc{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .18s linear,stroke .2s}.rest .arc{stroke:var(--blue)}.warm .arc{stroke:var(--orange)}.ring-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}.clock{font-variant-numeric:tabular-nums;font-size:clamp(54px,16vw,74px);line-height:1.05;font-weight:850;letter-spacing:-3px}.progress{height:7px;background:var(--panel2);border-radius:20px;overflow:hidden;margin:9px 0}.progress>div{height:100%;background:var(--accent);border-radius:20px;transition:width .2s}.next{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.timer-controls{margin-top:17px}.timer-controls .primary{min-height:65px;font-size:19px}.timer-controls .secondary,.timer-controls .ghost{min-height:49px}.timer-controls .actions{margin-top:9px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}.stat{padding:15px;min-height:92px}.stat .big{margin-top:3px}.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel2);padding:4px;border-radius:12px;gap:3px;margin-top:15px}.seg button{border-radius:9px;min-height:37px;background:transparent;color:var(--muted);font-weight:650}.seg button.active{background:var(--accent);color:#172012}.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.dow{font-size:11px;color:var(--muted);padding:3px}.day{aspect-ratio:1;min-height:34px;background:transparent;border:1px solid transparent;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.2;position:relative}.day.today{border-color:#697582}.day.done{background:#293824;color:var(--accent)}.day.selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.day small{font-size:9px;line-height:1.1}.history-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border:0;padding-bottom:0}.delete{background:transparent;color:var(--danger);padding:10px;font-size:12px}.empty{padding:18px 0;text-align:center;color:var(--muted);font-size:13px}.breakdown{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{border:1px solid var(--line);border-radius:20px;padding:6px 10px;color:var(--muted);font-size:12px}.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;padding:11px 16px;border-radius:12px;background:#e5f0df;color:#1a2515;font-weight:650;z-index:10;box-shadow:var(--shadow);font-size:13px}.note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.7}.finish{padding:28px 16px;text-align:center;margin-top:18px}.finish .check{width:74px;height:74px;display:grid;place-items:center;background:#2d3c25;color:var(--accent);font-size:42px;border-radius:50%;margin:0 auto 18px}.finish h1{margin-bottom:10px}.finish .actions{margin-top:20px}@media(max-width:350px){main{padding-left:12px;padding-right:12px}.mode{padding:10px 6px}.mode strong{font-size:13px}.day{min-height:30px}.card{padding:13px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-    <div class="upload-card">
-        <label for="excelFile">請選擇本地 Excel 檔案：</label>
-        <input type="file" id="excelFile" accept=".xlsx, .xls" />
-    </div>
-
-    <div class="song-card">
-    <div class="song-info">
-        <h2 id="songTitle">Good Thing</h2>
-        <p id="songArtist">i-dle*</p>
-    </div>
-
-    <div class="stats-container">
-        <div class="stat-box">
-            <div class="label">日榜排名</div>
-            <div class="value" id="latestRank">-</div>
-            <div class="change" id="rankChange">-</div>
-        </div>
-        
-        <div class="stat-box">
-            <div class="label">每日收聽量</div>
-            <div class="value" id="latestDaily">-</div>
-            <div class="change" id="dailyChange">-</div>
-        </div>
-
-        <div class="stat-box">
-            <div class="label">目前累積總收聽量</div>
-            <div class="value" style="font-size: 20px; color: #00e676;" id="totalListeners">-</div>
-            <div class="change" style="visibility: hidden;">-</div> </div>
-    </div>
-</div>
-
-    <div class="chart-card">
-        <div class="chart-header">
-            <div class="chart-title">收聽量動態趨勢曲線</div>
-            <div class="btn-group">
-                <button class="btn" onclick="updatePeriod(7)">7天</button>
-                <button class="btn" onclick="updatePeriod(14)">14天</button>
-                <button class="btn active" onclick="updatePeriod(0)">全部</button>
-            </div>
-        </div>
-
-<div id="customLegend" style="display: flex; justify-content: center; gap: 20px; margin-bottom: 10px;"></div>
-
-        <canvas id="trendChart"></canvas>
-    </div>
-
-</div>
-
+.modes{grid-template-columns:repeat(3,minmax(0,1fr))}.mode{min-height:91px}.edit-move{padding:13px 0;border-bottom:1px solid var(--line)}.edit-move:first-child{padding-top:0}.edit-move:last-child{border-bottom:0;padding-bottom:0}.move-head{display:flex;align-items:center;gap:9px}.move-head .desc{flex:1;min-width:0}.move-head strong{overflow-wrap:anywhere}.move-tools{display:flex;gap:5px;flex-shrink:0}.move-tools button{width:36px;height:40px;font-size:18px}.move-config{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;color:var(--muted)}.field input,.field select{width:100%;min-height:44px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:16px}.add-tools{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}.add-tools button{min-height:44px}.editor-card{margin-top:10px}.rep-controls{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px}.rep-controls[hidden],.beat-info[hidden]{display:none!important}.rep-controls button{min-height:57px;font-size:18px}.beat-info{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;color:var(--accent);font-weight:750}.beat-dot{width:13px;height:13px;border-radius:50%;background:var(--accent);opacity:.35}.beat-dot.on{opacity:1;box-shadow:0 0 12px var(--accent)}.rep-clock{font-size:clamp(36px,10vw,53px)!important}.compact-btn{min-height:36px;padding:6px 10px}.move-note{margin-top:5px}.editor-card .primary{margin-top:12px}.editor-card .field{margin-bottom:8px}.editor-card .add-tools .field{margin-bottom:0}.move-config .bpm-field{grid-column:1/-1}.custom-name{margin-top:8px}.note{overflow-wrap:anywhere}
+</style></head><body><main><header><div><div class="eyebrow">INTERVAL TRAINING</div><div class="brand">CORE <b>/</b> PUSH</div></div><div class="date" id="todayLabel"></div></header>
+<section id="plan" class="view"><div class="eyebrow">YOUR WORKOUT</div><h1>今天練哪裡？</h1><p class="muted small" style="margin-top:6px">徒手訓練 · 依自己的節奏完成每一輪</p><div class="modes" id="modes"></div><div class="card summary" id="planSummary"></div>
+<div class="section"><div class="section-head"><h2>訓練設定</h2><button class="ghost small" style="min-height:32px;padding:5px 10px" id="resetSettings">還原預設</button></div><div class="card" id="settings"></div><button class="primary full start" id="start">▶ 開始訓練</button></div>
+<div class="section"><div class="section-head"><h2>動作清單</h2><span class="muted small" id="listCount"></span></div><div class="card" id="exerciseList"></div><div class="card editor-card"><h3>新增訓練動作</h3><div class="add-tools" style="margin-top:10px"><label class="field">從動作庫選擇<select id="moveLibrary"></select></label><button class="secondary" id="addPreset">＋ 加入</button></div><div class="custom-name"><label class="field">自訂動作名稱<input id="customName" maxlength="50" placeholder="例如：仰臥抬腿"></label><label class="field">動作說明（選填）<input id="customTip" maxlength="150" placeholder="例如：控制速度、保持呼吸"></label><div class="move-config"><label class="field">訓練方式<select id="customKind"><option value="time">倒數時間</option><option value="reps">計算次數</option></select></label><label class="field">秒數／次數<input id="customAmount" type="number" inputmode="numeric" min="1" max="7200" value="30"></label></div><button class="primary full" id="addCustom">＋ 新增自訂動作</button></div><button class="ghost full compact-btn" id="resetPlan">還原此課表的動作</button><p class="small muted">每個課表獨立保存。使用 ↑ ↓ 排序；次數模式由你手動計數，不會自動偵測動作。</p></div><p class="note">以動作品質優先，不必追求最快速度。初學者可做 1–2 輪；同一肌群高強度訓練之間建議安排恢復日。若出現胸痛、暈眩或尖銳疼痛，請立即停止。</p></div></section>
+<section id="timer" class="view" hidden><div id="timerIdle" class="card empty"><h2>尚未開始訓練</h2><p style="margin:10px 0 16px">先選擇腹肌、胸肌、合併訓練、節拍超慢跑或自訂課表。</p><button class="primary full" id="choosePlan">選擇訓練</button></div><div id="timerRun" hidden><div class="timer-top"><div><div class="eyebrow" id="sessionMode"></div><h2 id="roundLabel"></h2></div><button class="iconbtn" id="quickSound" aria-label="切換音效">♪</button></div><div class="card timer-card" id="timerCard"><div class="phase" id="phaseLabel"></div><h1 id="moveLabel"></h1><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="90"/><circle class="arc" id="arc" cx="100" cy="100" r="90" stroke-dasharray="565.487" stroke-dashoffset="0"/></svg><div class="ring-inner"><div class="clock" id="clock">00:30</div><div class="muted small" id="clockState">進行中</div></div></div><div class="beat-info" id="beatInfo" hidden><span class="beat-dot" id="beatDot"></span><span id="beatLabel"></span></div><div class="rep-controls" id="repControls" hidden><button class="secondary" id="repMinus">− 1 下</button><button class="primary" id="repPlus">＋ 1 下</button></div><p id="moveTip" class="muted small" style="min-height:36px"></p><div style="margin-top:17px;display:flex;justify-content:space-between" class="small muted"><span>訓練進度</span><span id="progressText">0%</span></div><div class="progress"><div id="progressBar" style="width:0%"></div></div></div><div class="card next"><div><div class="eyebrow">UP NEXT / 下一個階段</div><h3 id="nextLabel"></h3></div><strong id="nextTime"></strong></div><div class="timer-controls"><button class="primary full" id="pause">Ⅱ 暫停</button><div class="actions"><button class="secondary" id="restartPhase">↺ 重來本段</button><button class="secondary" id="skip">下一段 ›</button></div><button class="ghost full" style="margin-top:10px;color:var(--danger)" id="end">結束訓練</button></div><p class="note">請保持網頁在前景。切換 App 或鎖屏時，訓練會在瀏覽器偵測到離開頁面時自動暫停，返回後可繼續。</p></div><div id="timerFinish" class="card finish" hidden><div class="check">✓</div><h1 id="finishTitle">訓練完成！</h1><p class="muted" id="finishDetail"></p><div class="actions"><button class="secondary" id="finishHome">回訓練清單</button><button class="primary" id="finishHistory">查看紀錄</button></div></div></section>
+<section id="history" class="view" hidden><div class="eyebrow">YOUR PROGRESS</div><h1>訓練紀錄</h1><div class="seg" id="period"><button data-period="week" class="active">本週</button><button data-period="month">本月</button><button data-period="all">累積</button></div><div class="stats" id="stats"></div><div class="breakdown" id="breakdown"></div><div class="section"><div class="section-head"><h2>訓練日曆</h2><button class="ghost small" style="min-height:32px;padding:5px 10px" id="calToday">今天</button></div><div class="card"><div class="cal-head"><button class="iconbtn" id="prevMonth" aria-label="上個月">‹</button><strong id="monthLabel"></strong><button class="iconbtn" id="nextMonth" aria-label="下個月">›</button></div><div class="calendar" id="calendar"></div><p class="note">綠色日期代表有完成訓練，數字為當日完成次數；點日期查看紀錄。</p></div></div><div class="section"><div class="section-head"><h2 id="historyTitle">當日紀錄</h2><button class="ghost small" style="min-height:32px;padding:5px 10px" id="showAll">全部日期</button></div><div class="card" id="historyList"></div></div><div class="section"><div class="section-head"><h2>資料管理</h2></div><div class="card"><div class="actions"><button class="secondary" id="export">匯出備份</button><button class="secondary" id="import">匯入備份</button></div><input type="file" id="importFile" accept="application/json,.json" hidden><p class="note">紀錄及自訂課表儲存在目前瀏覽器。清除網站資料、更換瀏覽器或裝置可能遺失紀錄，建議定期備份。</p></div></div></section></main>
+<nav class="nav"><div class="nav-inner"><button data-view="plan" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 9v6m4-9v12m10-12v12m4-9v6M7 12h10M3 12h4m10 0h4"/></svg>訓練</button><button data-view="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 10v4l3 2M9 2h6m-3 0v4m6 1 2-2"/></svg>計時器</button><button data-view="history"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 6 3 2 5-5"/></svg>紀錄</button></div></nav><div id="toast" class="toast" role="status" hidden></div>
 <script>
-// ================= 配置區 =================
-// 請貼上你從 Google 試算表發布的 CSV 網址
-const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSK6iUeL_Nrc6YHQCw4_jmAsbiXL1B2zO6kiKx_WXk-KX8HSIsoVzvelwLxt7w7wR_-toYnoYGJApn9/pub?gid=1703196335&single=true&output=csv";
-// ==========================================
+'use strict';
+const $=id=>document.getElementById(id), safe=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const moves={crunch:['捲腹','腹直肌','下背貼地，吐氣時抬起肩胛，不拉脖子。'],reverse:['反向捲腹','腹部','屈膝，慢慢將骨盆捲離地面，不甩腿。'],dead:['死蟲式','深層核心','對側手腳慢慢伸展，下背保持穩定。'],bike:['自行車捲腹','腹斜肌','交替轉動胸口與膝蓋，避免拉扯頸部。'],plank:['前臂棒式','全核心','手肘在肩下，腹部收緊，避免腰部下沉。'],heel:['仰臥摸腳跟','腹斜肌','屈膝腳掌著地，肩胛微抬，左右交替。'],push:['標準伏地挺身','胸肌','手略寬於肩，手肘約 30–60°，身體保持一直線。'],knee:['跪姿伏地挺身','胸肌','膝蓋著地，從頭到膝保持直線，控制下降。'],incline:['上斜伏地挺身','胸肌','雙手放穩固桌面或牆面，身體保持直線。'],slow:['慢速伏地挺身','胸肌','約 3 秒下降，再穩定推起；可改跪姿。'],press:['站姿掌心互推','胸肌','掌心在胸前相抵，用力 3 秒後稍微放鬆，反覆進行。'],tap:['高棒式碰肩','核心／肩胸穩定','雙腳略寬，左右碰肩，盡量保持骨盆穩定。']};
+const plans={abs:{name:'腹肌',sub:'核心雕塑',symbol:'◎',list:['crunch','reverse','dead','bike','heel','plank']},chest:{name:'胸肌',sub:'上身推力',symbol:'◇',list:['push','press','incline','tap','knee','slow']},both:{name:'腹＋胸',sub:'合併訓練',symbol:'✳',list:['push','crunch','incline','reverse','press','dead','knee','plank']}};
+moves.jog=['節拍超慢跑','低衝擊有氧','小步輕跑，保持自然呼吸；每一拍對應一步，依舒適度調整節拍。'];
+plans.jog={name:'節拍超慢跑',sub:'節拍器有氧',symbol:'♫',list:['jog']};plans.custom={name:'自訂訓練',sub:'建立自己的課表',symbol:'＋',list:[]};
+const defaults={mode:'both',work:30,rest:20,rounds:2,roundRest:60,warm:true,cool:true,sound:true,vibrate:false};
+let storageOK=true;function load(key,fallback){try{const s=localStorage.getItem(key);return s?JSON.parse(s):fallback}catch(e){storageOK=false;return fallback}}function store(key,val){try{localStorage.setItem(key,JSON.stringify(val));return true}catch(e){storageOK=false;return false}}
+let settings={...defaults,...load('corepush.settings.v1',{})};if(!plans[settings.mode])settings.mode='both';const ranges={work:[15,60,5],rest:[10,60,5],rounds:[1,5,1],roundRest:[30,120,15]};for(const [k,[min,max,step]] of Object.entries(ranges)){let v=Number(settings[k]);settings[k]=Number.isFinite(v)?Math.min(max,Math.max(min,min+Math.round((v-min)/step)*step)):defaults[k]}
+const clampInt=(v,min,max,fallback)=>{const n=Number(v);return Number.isFinite(n)&&String(v).trim()!==''?Math.min(max,Math.max(min,Math.round(n))):fallback};
+const uid=()=>window.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);
+function presetItem(key){let [name,area,tip]=moves[key];return {id:uid(),key,name,area,tip,kind:'time',amount:key==='jog'?600:null,bpm:key==='jog'?180:null}}
+function defaultList(mode){return plans[mode].list.map(presetItem)}
+function cleanItem(x){if(!x||typeof x.name!=='string'||!x.name.trim())return null;let key=Object.hasOwn(moves,x.key)?x.key:'custom',kind=x.kind==='reps'?'reps':'time';return {id:uid(),key,name:x.name.trim().slice(0,50),area:String(x.area||'自訂').slice(0,50),tip:String(x.tip||'').slice(0,150),kind,amount:x.amount==null&&kind==='time'&&key!=='jog'?null:clampInt(x.amount,1,kind==='reps'?999:7200,key==='jog'?600:kind==='reps'?12:30),bpm:key==='jog'?clampInt(x.bpm,60,220,180):null}}
+let savedLists=load('corepush.plans.v2',{}),lists={};for(let mode of Object.keys(plans)){lists[mode]=Array.isArray(savedLists?.[mode])?savedLists[mode].map(cleanItem).filter(Boolean):defaultList(mode)}
+function saveLists(){if(!store('corepush.plans.v2',lists))toast('瀏覽器無法儲存課表')}
+function amountOf(x,s=settings){return x.amount??s.work}
+function phaseText(p){return p.kind==='reps'?p.target+' 下':clock(p.sec)}
+let records=load('corepush.history.v1',[]);if(!Array.isArray(records))records=[];let session=null,finished=false,view='plan',period='week',selectedDay=dayKey(new Date()),allDates=false,calDate=new Date();let timerHandle=null,toastHandle=null,audio=null,wake=null,wakePending=false;
+function dayKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}function dateFromKey(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)}function dur(s){s=Math.max(0,Math.round(s));return `${Math.floor(s/60)} 分${s%60?' '+s%60+' 秒':''}`}function clock(s){s=Math.max(0,Math.ceil(s));return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastHandle);toastHandle=setTimeout(()=>$('toast').hidden=true,3500)}function saveSettings(){if(!store('corepush.settings.v1',settings))toast('瀏覽器無法儲存設定')}
+function build(s){let phases=[],list=s.items||lists[s.mode];if(!list.length)return phases;if(s.warm)phases.push({type:'warm',name:'熱身',sec:180,tip:'肩部繞環、原地踏步、輕鬆活動手腕與髖部。'});for(let r=1;r<=s.rounds;r++){list.forEach((x,i)=>{let amount=amountOf(x,s);phases.push({type:'work',name:x.name,kind:x.kind,sec:x.kind==='reps'?0:amount,target:x.kind==='reps'?amount:0,bpm:x.key==='jog'?x.bpm:null,tip:x.tip,r,i:i+1});if(i<list.length-1)phases.push({type:'rest',name:'動作間休息',sec:s.rest,tip:'放鬆呼吸，準備下一個動作。',r,i:i+1})});if(r<s.rounds)phases.push({type:'rest',name:'輪間休息',sec:s.roundRest,tip:'補充水分，準備下一輪。',r})}if(s.cool)phases.push({type:'cool',name:'收操伸展',sec:120,tip:'慢慢呼吸，輕柔伸展胸部、肩膀與腹部。'});return phases}
+function renderPlan(){const p=plans[settings.mode],list=lists[settings.mode];$('modes').innerHTML=Object.entries(plans).map(([k,v])=>`<button class="mode ${k===settings.mode?'active':''}" data-mode="${k}" aria-pressed="${k===settings.mode}"><span class="sym">${v.symbol}</span><strong>${v.name}</strong><small>${v.sub}</small></button>`).join('');let phases=build(settings),total=phases.reduce((a,p)=>a+p.sec,0),reps=phases.reduce((a,p)=>a+(p.target||0),0);$('planSummary').innerHTML=`<div><div class="eyebrow">${reps?'計時部分（另有 '+reps+' 下）':'預計時間'}</div><div class="big">${Math.floor(total/60)}<span class="small"> 分 </span>${total%60}<span class="small"> 秒</span></div></div><div><div class="eyebrow">訓練量</div><div class="big">${list.length}<span class="small"> 動作</span> × ${settings.rounds}<span class="small"> 輪</span></div></div>`;let labels={work:'預設動作時間',rest:'動作間休息',rounds:'訓練輪數',roundRest:'輪間休息'};let toggles={warm:['熱身','3 分鐘'],cool:['收操','2 分鐘'],sound:['提示音效','倒數 3 秒及階段切換'],vibrate:['震動提示','僅支援震動的瀏覽器']};$('settings').innerHTML=Object.keys(ranges).map(k=>`<div class="setting"><strong>${labels[k]}</strong><div class="step"><button data-step="${k}" data-dir="-1" aria-label="減少${labels[k]}" ${settings[k]<=ranges[k][0]?'disabled':''}>−</button><output>${settings[k]} ${k==='rounds'?'輪':'秒'}</output><button data-step="${k}" data-dir="1" aria-label="增加${labels[k]}" ${settings[k]>=ranges[k][1]?'disabled':''}>＋</button></div></div>`).join('')+Object.entries(toggles).map(([k,[n,d]])=>`<div class="setting"><div><strong>${n}</strong><div class="small muted">${d}</div></div><button class="switch" role="switch" aria-label="${n}" aria-checked="${!!settings[k]}" data-toggle="${k}"></button></div>`).join('')+`<div class="setting"><div class="small muted">先確認手機音量</div><button class="ghost small" style="min-height:36px" id="testSound">試聽音效</button></div>`;$('listCount').textContent=`每輪 ${list.length} 個動作`;$('exerciseList').innerHTML=list.length?list.map((x,i)=>`<div class="edit-move" data-item="${i}"><div class="move-head"><div class="num">${String(i+1).padStart(2,'0')}</div><div class="desc"><strong>${safe(x.name)}</strong><div class="small muted">${safe(x.area)}</div></div><div class="move-tools"><button class="iconbtn" data-act="up" aria-label="上移" ${i===0?'disabled':''}>↑</button><button class="iconbtn" data-act="down" aria-label="下移" ${i===list.length-1?'disabled':''}>↓</button><button class="iconbtn" data-act="delete" aria-label="移除動作" style="color:var(--danger)">×</button></div></div><div class="small muted move-note">${safe(x.tip)}</div><div class="move-config"><label class="field">訓練方式<select data-edit="kind"><option value="time" ${x.kind==='time'?'selected':''}>倒數時間</option><option value="reps" ${x.kind==='reps'?'selected':''}>計算次數</option></select></label><label class="field">${x.kind==='reps'?'次數（下）':'時間（秒）'}<input data-edit="amount" type="number" inputmode="numeric" min="1" max="${x.kind==='reps'?999:7200}" value="${amountOf(x)}"></label>${x.key==='jog'?`<label class="field bpm-field">節拍速度 BPM（每拍一步）<input data-edit="bpm" type="number" inputmode="numeric" min="60" max="220" value="${x.bpm}"></label>`:''}</div></div>`).join(''):'<div class="empty">目前沒有動作，請從下方新增。</div>';$('start').disabled=!session&&!list.length;$('start').textContent=session?'▶ 返回目前訓練':'▶ 開始訓練';$('testSound').onclick=()=>{unlock();beep('start',true);toast('已播放測試音效')};}
+$('moveLibrary').innerHTML=Object.entries(moves).map(([key,x])=>`<option value="${key}">${safe(x[0])}</option>`).join('');
+$('exerciseList').onclick=e=>{let b=e.target.closest('[data-act]'),row=b?.closest('[data-item]');if(!row)return;let list=lists[settings.mode],i=Number(row.dataset.item);if(b.dataset.act==='delete'){list.splice(i,1)}else{let j=i+(b.dataset.act==='up'?-1:1);if(j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]]}saveLists();renderPlan()};
+$('exerciseList').onchange=e=>{let field=e.target.dataset.edit,row=e.target.closest('[data-item]');if(!field||!row)return;let x=lists[settings.mode][Number(row.dataset.item)];if(field==='kind'){x.kind=e.target.value==='reps'?'reps':'time';x.amount=x.kind==='reps'?12:x.key==='jog'?600:settings.work}else if(field==='amount'){x.amount=clampInt(e.target.value,1,x.kind==='reps'?999:7200,amountOf(x))}else if(field==='bpm'){x.bpm=clampInt(e.target.value,60,220,180)}saveLists();renderPlan()};
+$('addPreset').onclick=()=>{let key=$('moveLibrary').value;if(!Object.hasOwn(moves,key))return;lists[settings.mode].push(presetItem(key));saveLists();renderPlan();toast('已加入動作')};
+$('customKind').onchange=()=>{$('customAmount').value=$('customKind').value==='reps'?12:30;$('customAmount').max=$('customKind').value==='reps'?999:7200};
+$('addCustom').onclick=()=>{let name=$('customName').value.trim();if(!name){toast('請輸入動作名稱');$('customName').focus();return}let kind=$('customKind').value;lists[settings.mode].push({id:uid(),key:'custom',name:name.slice(0,50),area:'自訂',tip:$('customTip').value.trim().slice(0,150),kind,amount:clampInt($('customAmount').value,1,kind==='reps'?999:7200,kind==='reps'?12:30),bpm:null});$('customName').value='';$('customTip').value='';saveLists();renderPlan();toast('已新增自訂動作')};
+$('resetPlan').onclick=()=>{if(confirm('還原目前課表的預設動作與順序？')){lists[settings.mode]=defaultList(settings.mode);saveLists();renderPlan();toast('已還原課表')}};
+$('modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(b){settings.mode=b.dataset.mode;saveSettings();renderPlan()}};$('settings').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.step){let k=b.dataset.step,[min,max,step]=ranges[k];settings[k]=Math.min(max,Math.max(min,settings[k]+Number(b.dataset.dir)*step));saveSettings();renderPlan()}if(b.dataset.toggle){let k=b.dataset.toggle;settings[k]=!settings[k];if(k==='sound'&&settings.sound){unlock();beep('tick')}saveSettings();renderPlan()}};$('resetSettings').onclick=()=>{settings={...defaults,mode:settings.mode};saveSettings();renderPlan();toast('已還原預設設定')};
+function show(v){view=v;document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==v);document.querySelectorAll('[data-view]').forEach(b=>{if(b.dataset.view===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(v==='plan')renderPlan();if(v==='timer')renderTimer();if(v==='history')renderHistory();window.scrollTo(0,0)}document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));$('choosePlan').onclick=()=>show('plan');$('finishHome').onclick=()=>show('plan');$('finishHistory').onclick=()=>{selectedDay=dayKey(new Date());allDates=false;calDate=new Date();show('history')};
+function unlock(){try{if(!audio){let AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC()}if(audio&&audio.state==='suspended')audio.resume().catch(()=>{})}catch(e){}}function beep(kind,force=false){if(!force&&!settings.sound)return;if(!audio)return;try{let notes=kind==='finish'?[660,880,1040]:kind==='start'?[580,880]:kind==='rest'?[500,350]:[740];let t=audio.currentTime;notes.forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),at=t+i*.16;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.18,at+.015);g.gain.exponentialRampToValueAtTime(.0001,at+.13);o.connect(g);g.connect(audio.destination);o.start(at);o.stop(at+.145)})}catch(e){}}function vibrate(p){if(settings.vibrate&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}async function keepAwake(){if(!('wakeLock'in navigator)||wake||wakePending||!session||session.paused||document.hidden)return;wakePending=true;try{const w=await navigator.wakeLock.request('screen');if(!session||session.paused||document.hidden){await w.release();return}wake=w;w.addEventListener('release',()=>{if(wake===w)wake=null})}catch(e){}finally{wakePending=false}}function releaseAwake(){if(wake){const w=wake;wake=null;w.release().catch(()=>{})}}
+let beatNext=null,beatNodes=new Set(),beatFlashUntil=0;
+function stopBeat(){beatNext=null;beatFlashUntil=0;for(let o of beatNodes){try{o.stop()}catch(e){}}beatNodes.clear();$('beatDot').classList.remove('on')}
+function metronome(){let s=session,p=s?.phases[s.index];if(!s||s.paused||!p?.bpm||!settings.sound||!audio||audio.state!=='running'){if(beatNext!==null||beatNodes.size)stopBeat();return}let now=audio.currentTime;if(beatNext===null||beatNext<now-.12)beatNext=now+.015;while(beatNext<now+.09&&(p.kind==='reps'||beatNext-now<s.left/1000)){let at=beatNext;try{let o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=1000;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.14,at+.004);g.gain.exponentialRampToValueAtTime(.0001,at+.055);o.connect(g);g.connect(audio.destination);beatNodes.add(o);o.onended=()=>beatNodes.delete(o);o.start(at);o.stop(at+.06);beatFlashUntil=performance.now()+Math.max(0,(at-now)*1000)+90}catch(e){}beatNext+=60/p.bpm}$('beatDot').classList.toggle('on',performance.now()<beatFlashUntil)}
+function begin(){if(session){show('timer');return}unlock();const cfg={...settings,items:lists[settings.mode].map(x=>({...x}))},phases=build(cfg);if(!phases.length){toast('請先新增訓練動作');return}finished=false;session={cfg,phases,index:0,left:phases[0].sec*1000,deadline:performance.now()+phases[0].sec*1000,paused:false,lastBeep:null,repsDone:0,lastSync:performance.now(),elapsed:0,activeWork:0,completed:0,skippedWork:0,segmentElapsed:0,startedAt:new Date().toISOString()};show('timer');beep('start');keepAwake();clearInterval(timerHandle);timerHandle=setInterval(tick,35)}$('start').onclick=begin;
+function sync(){if(!session||session.paused)return;let s=session,p=s.phases[s.index],now=performance.now(),delta;if(p.kind==='reps'){delta=Math.max(0,now-s.lastSync)}else{let newLeft=Math.max(0,s.deadline-now);delta=Math.max(0,s.left-newLeft);s.left=newLeft}s.lastSync=now;s.elapsed+=delta;s.segmentElapsed+=delta;if(p.type==='work')s.activeWork+=delta}
+function tick(){if(!session||session.paused)return;sync();let s=session,p=s.phases[s.index];if(p.kind!=='reps'){if(s.left<=0){advance(false);return}let n=Math.ceil(s.left/1000);if(n<=3&&n>0&&s.lastBeep!==n){s.lastBeep=n;beep('tick');vibrate(45)}}metronome();renderTimer()}
+function advance(skipped){if(!session)return;sync();stopBeat();let s=session,p=s.phases[s.index];if(p.type==='work'){let done=p.kind==='reps'?s.repsDone>=p.target:s.left<=1;if(done)s.completed++;else if(skipped)s.skippedWork++}if(s.index===s.phases.length-1){finish(false);return}s.index++;s.left=s.phases[s.index].sec*1000;s.repsDone=0;s.segmentElapsed=0;s.lastSync=performance.now();s.deadline=s.lastSync+s.left;s.lastBeep=null;beep(s.phases[s.index].type==='rest'?'rest':'start');vibrate(120);renderTimer()}
+$('repPlus').onclick=()=>{let s=session,p=s?.phases[s.index];if(!s||s.paused||p.kind!=='reps')return;s.repsDone=Math.min(p.target,s.repsDone+1);if(s.repsDone===p.target)advance(false);else renderTimer()};$('repMinus').onclick=()=>{let s=session,p=s?.phases[s.index];if(!s||s.paused||p.kind!=='reps')return;s.repsDone=Math.max(0,s.repsDone-1);renderTimer()};
+function pause(auto=false){if(!session||session.paused)return;sync();session.paused=true;stopBeat();releaseAwake();renderTimer();if(auto)toast('離開網頁，已自動暫停')}
+function resume(){if(!session||!session.paused)return;unlock();session.paused=false;session.lastSync=performance.now();session.deadline=session.lastSync+session.left;keepAwake();renderTimer()}
+$('pause').onclick=()=>{if(session){if(session.paused)resume();else pause()}};$('restartPhase').onclick=()=>{if(!session)return;sync();stopBeat();session.repsDone=0;session.lastSync=performance.now();session.left=session.phases[session.index].sec*1000;session.segmentElapsed=0;session.deadline=performance.now()+session.left;session.lastBeep=null;renderTimer()};$('skip').onclick=()=>{if(session)advance(true)};$('quickSound').onclick=()=>{settings.sound=!settings.sound;saveSettings();if(settings.sound){unlock();beep('tick')}else stopBeat();renderTimer()};$('end').onclick=()=>{if(!session)return;pause();if(confirm('確定結束這次訓練？未完成的課表不會計入完成次數。'))finish(true)};document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});window.addEventListener('pagehide',()=>pause(true));window.addEventListener('beforeunload',e=>{if(session){e.preventDefault();e.returnValue=''}});
+function renderTimer(){ $('timerIdle').hidden=!!session||finished;$('timerRun').hidden=!session;$('timerFinish').hidden=!finished||!!session;if(!session)return;let s=session,p=s.phases[s.index],next=s.phases[s.index+1];$('sessionMode').textContent=plans[s.cfg.mode].name+' TRAINING';$('roundLabel').textContent=p.r?`第 ${p.r} / ${s.cfg.rounds} 輪${p.i?' · '+p.i+' / '+s.cfg.items.length:''}`:p.type==='warm'?'訓練前準備':'訓練後恢復';$('timerCard').className='card timer-card '+(p.type==='rest'?'rest':p.type==='warm'||p.type==='cool'?'warm':'');$('phaseLabel').textContent={warm:'WARM UP · 熱身',work:'WORK · 訓練',rest:'REST · 休息',cool:'COOL DOWN · 收操'}[p.type];$('moveLabel').textContent=p.name;$('moveTip').textContent=p.tip;let isReps=p.kind==='reps',fraction=isReps?s.repsDone/p.target:1-Math.max(0,s.left)/(p.sec*1000);$('clock').classList.toggle('rep-clock',isReps);$('clock').textContent=isReps?`${s.repsDone} / ${p.target}`:clock(s.left/1000);$('clockState').textContent=s.paused?'已暫停':isReps?'完成下數（手動）':'進行中';$('repControls').hidden=!isReps;$('repPlus').disabled=s.paused;$('repMinus').disabled=s.paused||s.repsDone===0;$('beatInfo').hidden=!p.bpm;$('beatLabel').textContent=p.bpm?`${p.bpm} BPM · ${settings.sound?'節拍音效':'音效已關閉'}`:'';$('arc').setAttribute('stroke-dashoffset',565.487*fraction);let pct=Math.min(100,Math.floor((s.index+fraction)/s.phases.length*100));$('progressText').textContent=pct+'%';$('progressBar').style.width=pct+'%';$('nextLabel').textContent=next?next.name:'完成訓練';$('nextTime').textContent=next?phaseText(next):'✓';$('pause').textContent=s.paused?'▶ 繼續訓練':'Ⅱ 暫停';$('quickSound').textContent=settings.sound?'♪':'♪̸';$('quickSound').setAttribute('aria-label',settings.sound?'關閉音效':'開啟音效');$('quickSound').setAttribute('aria-pressed',String(settings.sound))}
+function finish(early){if(!session)return;sync();let s=session,totalWork=s.phases.filter(p=>p.type==='work').length,completed=s.completed===totalWork&&!early;clearInterval(timerHandle);timerHandle=null;stopBeat();session=null;releaseAwake();finished=true;let now=new Date(),seconds=Math.round(s.elapsed/1000),workSeconds=Math.round(s.activeWork/1000),saved=false;if(completed){records.push({id:window.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2),date:dayKey(now),at:now.toISOString(),mode:s.cfg.mode,seconds,workSeconds,rounds:s.cfg.rounds,exercises:s.completed});saved=store('corepush.history.v1',records);beep('finish');vibrate([100,70,100])}else beep('rest');$('finishTitle').textContent=completed?'訓練完成！':'本次訓練已結束';$('finishDetail').textContent=`${plans[s.cfg.mode].name} · ${dur(seconds)} · 完成 ${s.completed}/${totalWork} 組動作。`+(completed?(saved?' 已儲存至紀錄。':' 暫存在本頁，瀏覽器儲存失敗，請匯出備份。'):' 未完成整套動作，不計入完成次數。');show('timer')}
+function rangeStart(p){let n=new Date();n.setHours(0,0,0,0);if(p==='week')n.setDate(n.getDate()-((n.getDay()+6)%7));if(p==='month')n.setDate(1);return p==='all'?'0000-00-00':dayKey(n)}function streak(){let dates=new Set(records.map(r=>r.date)),d=new Date();if(!dates.has(dayKey(d)))d.setDate(d.getDate()-1);let n=0;while(dates.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}function renderHistory(){let today=dayKey(new Date()),filtered=records.filter(r=>r.date>=rangeStart(period)&&r.date<=today),days=new Set(filtered.map(r=>r.date));$('stats').innerHTML=[['完成次數',filtered.length,'次'],['訓練天數',days.size,'天'],['累積訓練',Math.round(filtered.reduce((a,r)=>a+r.seconds,0)/60),'分鐘'],['目前連續',streak(),'天']].map(([n,v,u])=>`<div class="card stat"><div class="eyebrow">${n}</div><div class="big">${v} <span class="small muted">${u}</span></div></div>`).join('');$('breakdown').innerHTML=Object.entries(plans).map(([k,p])=>`<span class="pill">${p.name} ${filtered.filter(r=>r.mode===k).length} 次</span>`).join('');document.querySelectorAll('[data-period]').forEach(b=>{b.classList.toggle('active',b.dataset.period===period);b.setAttribute('aria-pressed',String(b.dataset.period===period))});renderCalendar();renderRecords()}
+function renderCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0).getDate(),offset=(first.getDay()+6)%7,today=dayKey(new Date()),count={};records.forEach(r=>count[r.date]=(count[r.date]||0)+1);$('monthLabel').textContent=`${y} 年 ${m+1} 月`;$('calendar').innerHTML=['一','二','三','四','五','六','日'].map(d=>`<div class="dow">${d}</div>`).join('')+Array.from({length:offset},()=>'<div></div>').join('')+Array.from({length:last},(_,i)=>{let k=dayKey(new Date(y,m,i+1)),n=count[k]||0;return `<button class="day ${n?'done':''} ${k===today?'today':''} ${!allDates&&k===selectedDay?'selected':''}" data-day="${k}" aria-label="${k}，${n} 次訓練" aria-pressed="${!allDates&&k===selectedDay}">${i+1}${n?`<small>${n}次</small>`:''}</button>`}).join('')}
+function renderRecords(){let list=records.filter(r=>allDates||r.date===selectedDay).sort((a,b)=>b.at.localeCompare(a.at));$('historyTitle').textContent=allDates?'所有日期紀錄':selectedDay+' 紀錄';$('showAll').textContent=allDates?'回到今天':'全部日期';$('historyList').innerHTML=list.length?list.map(r=>`<div class="history-item"><div><strong>${safe(plans[r.mode]?.name||'訓練')}</strong><div class="muted small">${safe(r.date)} · ${safe(new Date(r.at).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false}))} · ${r.rounds} 輪</div><div class="small muted">總時間 ${dur(r.seconds)} · 動作 ${dur(r.workSeconds)}</div></div><button class="delete" data-delete="${safe(r.id)}">刪除</button></div>`).join(''):'<div class="empty">這裡還沒有訓練紀錄。</div>'}
+$('period').onclick=e=>{let b=e.target.closest('[data-period]');if(b){period=b.dataset.period;renderHistory()}};$('calendar').onclick=e=>{let b=e.target.closest('[data-day]');if(b){selectedDay=b.dataset.day;allDates=false;renderHistory()}};$('prevMonth').onclick=()=>{calDate=new Date(calDate.getFullYear(),calDate.getMonth()-1,1);renderCalendar()};$('nextMonth').onclick=()=>{calDate=new Date(calDate.getFullYear(),calDate.getMonth()+1,1);renderCalendar()};$('calToday').onclick=()=>{calDate=new Date();selectedDay=dayKey(calDate);allDates=false;renderHistory()};$('showAll').onclick=()=>{allDates=!allDates;if(!allDates){selectedDay=dayKey(new Date());calDate=new Date()}renderHistory()};$('historyList').onclick=e=>{let b=e.target.closest('[data-delete]');if(b&&confirm('確定刪除這筆訓練紀錄？')){records=records.filter(r=>r.id!==b.dataset.delete);if(!store('corepush.history.v1',records))toast('儲存失敗，請備份');renderHistory()}};
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify({app:'corepush',version:2,records,lists},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='core-push-'+dayKey(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)};$('import').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(obj.app!=='corepush'||!Array.isArray(obj.records))throw Error();let clean=obj.records.filter(r=>r&&typeof r.id==='string'&&typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&dayKey(dateFromKey(r.date))===r.date&&typeof r.at==='string'&&!isNaN(Date.parse(r.at))&&Object.hasOwn(plans,r.mode)&&Number.isFinite(r.seconds)&&r.seconds>=0&&Number.isFinite(r.workSeconds)&&r.workSeconds>=0&&Number.isInteger(r.rounds)&&r.rounds>0&&Number.isInteger(r.exercises)&&r.exercises>0).map(r=>({id:r.id,date:r.date,at:r.at,mode:r.mode,seconds:r.seconds,workSeconds:r.workSeconds,rounds:r.rounds,exercises:r.exercises}));if(clean.length!==obj.records.length)throw Error();let map=new Map(records.map(r=>[r.id,r]));clean.forEach(r=>{if(!map.has(r.id))map.set(r.id,r)});let n=map.size-records.length;records=[...map.values()];let ok=store('corepush.history.v1',records),restored=false;if(obj.lists&&typeof obj.lists==='object'&&confirm('備份包含自訂課表。是否一併覆蓋目前的課表？')){for(let mode of Object.keys(plans)){if(Array.isArray(obj.lists[mode]))lists[mode]=obj.lists[mode].map(cleanItem).filter(Boolean)}ok=store('corepush.plans.v2',lists)&&ok;restored=true}renderHistory();toast(ok?`已匯入 ${n} 筆新紀錄${restored?'及課表':''}`:'匯入成功，但瀏覽器儲存失敗')}catch(e){toast('備份檔格式不正確')}finally{e.target.value=''}};
+function refreshDate(){$('todayLabel').textContent=new Date().toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'short'})}refreshDate();renderPlan();renderTimer();if(!storageOK)toast('此瀏覽器可能無法保存紀錄，建議匯出備份');
+</script></body></html>
 
-const ctx = document.getElementById('trendChart').getContext('2d');
-let trendChart;
-let rawData = [];
 
-// 偵測目前是本地執行還是線上環境
-const isLocalFile = window.location.protocol === 'file:';
 
-// 初始化
-async function init() {
-    const uploadBlock = document.getElementById('excelFile')?.closest('div');
-    
-    if (isLocalFile) {
-        if (uploadBlock) uploadBlock.style.display = 'flex';
-        setupExcelListener();
-    } else {
-        if (uploadBlock) uploadBlock.style.display = 'none';
-        await fetchSpreadsheetData();
-    }
-}
 
-// 邏輯 A：抓取 Google 試算表 (CSV)
-async function fetchSpreadsheetData() {
-    try {
-        const response = await fetch(csvUrl);
-        const csvText = await response.text();
-        const rows = csvText.split('\n').map(row => row.split(','));
-        
-        rawData = [];
-        for (let i = 1; i < rows.length; i++) {
-            const row = rows[i];
-            if (row.length < 3 || !row[0]) continue;
-            
-            rawData.push({
-                date: row[0].trim(),                                   // A欄：日期
-                total: parseInt(row[1].replace(/,/g, '')) || 0,        // B欄：總累積收聽量
-                daily: parseInt(row[2].replace(/,/g, '')) || 0,        // C欄：每日收聽量
-                change: parseInt(row[3]?.replace(/,/g, '')) || 0,      // D欄：收聽量增減
-                accounts: parseInt(row[4]?.replace(/,/g, '')) || 0,    // E欄：每日切瓜號數量
-                rank: parseInt(row[5]?.replace(/,/g, '')) || null      // F欄：日榜排名
-            });
-        }
-        updateDashboard();
-    } catch (error) {
-        console.error("無法讀取線上試算表資料：", error);
-    }
-}
-
-// 邏輯 B：讀取本地 Excel
-function setupExcelListener() {
-    document.getElementById('excelFile').addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = function(event) {
-            const data = new Uint8Array(event.target.result);
-            const workbook = XLSX.read(data, { type: 'array' });
-            const firstSheetName = workbook.SheetNames[0];
-            const worksheet = workbook.Sheets[firstSheetName];
-            const sheetData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
-
-            rawData = [];
-            for (let i = 1; i < sheetData.length; i++) {
-                const row = sheetData[i];
-                if (!row || row.length < 3 || row[0] === undefined) continue;
-
-                rawData.push({
-                    date: String(row[0]).trim(),                                   // A欄：日期
-                    total: parseInt(String(row[1] || 0).replace(/,/g, '')) || 0,   // B欄：總累積
-                    daily: parseInt(String(row[2] || 0).replace(/,/g, '')) || 0,   // C欄：每日
-                    change: parseInt(String(row[3] || 0).replace(/,/g, '')) || 0,  // D欄：增減
-                    accounts: parseInt(String(row[4] || 0).replace(/,/g, '')) || 0,// E欄：切瓜號
-                    rank: parseInt(String(row[5] || '').replace(/,/g, '')) || null // F欄：排名
-                });
-            }
-            updateDashboard();
-        };
-        reader.readAsArrayBuffer(file);
-    });
-}
-
-// 更新畫面上累積量與圖表
-function updateDashboard() {
-    if (rawData.length > 0) {
-        // 1. 取得最新一天（最後一筆）與前一天（倒數第二筆）的數據
-        const latest = rawData[rawData.length - 1];
-        const prev = rawData.length > 1 ? rawData[rawData.length - 2] : null;
-
-        const curRank = latest.rank;
-        const curDaily = latest.daily;
-        const curTotal = latest.total;
-
-        // 2. 渲染右側：目前總累積收聽量 (左側歌曲名稱與此代碼完全不變動)
-        document.getElementById('totalListeners').innerText = curTotal.toLocaleString() + " 次";
-
-        // 3. 計算與渲染：日榜排名升降 (排名數字越小越好)
-        const rankEl = document.getElementById("latestRank");
-        const rankChangeEl = document.getElementById("rankChange");
-        if (curRank !== null && curRank !== undefined) {
-            rankEl.innerText = "第 " + curRank + " 名";
-            
-            if (prev && prev.rank !== null && prev.rank !== undefined) {
-                const prevRank = prev.rank;
-                const rankDiff = prevRank - curRank; // 前一天排名 - 最新排名
-
-                if (rankDiff > 0) {
-                    // 數字變小代表上升 (紅色)
-                    rankChangeEl.className = "change up-trend";
-                    rankChangeEl.innerHTML = "▲ " + Math.abs(rankDiff);
-                } else if (rankDiff < 0) {
-                    // 數字變大代表下降 (綠色)
-                    rankChangeEl.className = "change down-trend";
-                    rankChangeEl.innerHTML = "▼ " + Math.abs(rankDiff);
-                } else {
-                    rankChangeEl.className = "change neutral-trend";
-                    rankChangeEl.innerHTML = " - 持平";
-                }
-            } else {
-                rankChangeEl.innerHTML = "-";
-            }
-        } else {
-            rankEl.innerText = "-";
-            rankChangeEl.innerHTML = "-";
-        }
-
-        // 4. 計算與渲染：每日收聽量升降 (數據越高越好)
-        const dailyEl = document.getElementById("latestDaily");
-        const dailyChangeEl = document.getElementById("dailyChange");
-        if (curDaily !== null && curDaily !== undefined) {
-            dailyEl.innerText = curDaily.toLocaleString();
-
-            if (prev && prev.daily !== null && prev.daily !== undefined) {
-                const prevDaily = prev.daily;
-                const dailyDiff = curDaily - prevDaily; // 最新收聽 - 前一天收聽
-
-                if (dailyDiff > 0) {
-                    // 數據增加代表上升 (紅色)
-                    dailyChangeEl.className = "change up-trend";
-                    dailyChangeEl.innerHTML = "▲ " + dailyDiff.toLocaleString();
-                } else if (dailyDiff < 0) {
-                    // 數據減少代表下降 (綠色)
-                    dailyChangeEl.className = "change down-trend";
-                    dailyChangeEl.innerHTML = "▼ " + Math.abs(dailyDiff).toLocaleString();
-                } else {
-                    dailyChangeEl.className = "change neutral-trend";
-                    dailyChangeEl.innerHTML = " - 持平";
-                }
-            } else {
-                dailyChangeEl.innerHTML = "-";
-            }
-        } else {
-            dailyEl.innerText = "-";
-            dailyChangeEl.innerHTML = "-";
-        }
-
-        // 5. 渲染圖表
-        renderChart(0);
-    } else {
-        if (isLocalFile) alert("未能成功解析數據，請確認 Excel 欄位順序是否為 A~F 欄。");
-    }
-}
-
-function renderChart(days) {
-    if (rawData.length === 0) return;
-    
-    const displayData = days === 0 ? rawData : rawData.slice(-days);
-    
-    const labels = displayData.map(d => d.date);
-    const totalDataset = displayData.map(d => d.total);
-    const dailyDataset = displayData.map(d => d.daily);
-    const changeDataset = displayData.map(d => d.change);
-    const accountsDataset = displayData.map(d => d.accounts);
-    const rankDataset = displayData.map(d => d.rank);
-
-    if (trendChart) { trendChart.destroy(); }
-
-    trendChart = new Chart(ctx, {
-        type: 'line',
-        data: {
-            labels: labels,
-            datasets: [
-                {
-                    label: '每日收聽量 ',
-                    data: dailyDataset,
-                    borderColor: '#00cd3c',
-                    backgroundColor: 'rgba(0, 205, 60, 0.05)',
-                    yAxisID: 'yDaily',
-                    tension: 0.3,
-                    fill: true
-                },
-                {
-                    label: '累積總收聽量 ',
-                    data: totalDataset,
-                    borderColor: '#4a90e2',
-                    backgroundColor: 'transparent',
-                    yAxisID: 'yTotal',
-                    tension: 0.1,
-                    borderDash: [4, 4]
-                },
-                {
-                    label: '收聽量增減 ',
-                    data: changeDataset,
-                    borderColor: '#ff9f43',
-                    backgroundColor: 'transparent',
-                    yAxisID: 'yDaily',
-                    tension: 0.3
-                },
-                {
-                    label: '每日切瓜號數',
-                    data: accountsDataset,
-                    borderColor: '#9b59b6',
-                    backgroundColor: 'transparent',
-                    yAxisID: 'yDaily',
-                    tension: 0.3,
-                    hidden: true,
-                },
-                {
-                    label: '日榜排名',
-                    data: rankDataset,
-                    borderColor: '#ed4c67',
-                    backgroundColor: 'transparent',
-                    yAxisID: 'yRank',
-                    tension: 0.2,
-                    spanGaps: true,
-                    hidden: true,
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            interaction: { mode: 'index', intersect: false },
-            elements: {
-        point: {
-            radius: 2,           // 正常狀態下的點半徑 (設為 0 可隱藏)
-            hoverRadius: 10,      // 滑鼠懸停時的點半徑 (調大這裡即可)
-            hoverBorderWidth: 2  // 滑鼠懸停時的邊框寬度
-        }
-    },
-            scales: {
-    yDaily: {
-        type: 'linear',
-        position: 'left',
-        title: { 
-            display: true, 
-            text: '收 聽 量 ＋ － <<     /     >> 每 日 收 聽 量', 
-            color: '#aaa', 
-            rotation: 0,
-            font: {
-                size: 14,       // 設定字體大小，例如 14px
-            }
-        },
-        ticks: { color: '#aaa', callback: val => val.toLocaleString() },
-        grid: { color: '#333' }
-    },
-    yTotal: {
-        type: 'linear',
-        position: 'right',
-        title: { 
-            display: true, 
-            text: '累 積 總 收 聽 量', 
-            color: '#aaa', 
-            rotation: 0,
-            font: {
-                size: 14,       // 這裡也同步設定
-            }
-        },
-        ticks: { color: '#aaa', callback: val => val.toLocaleString() },
-        grid: { drawOnChartArea: false }
-    },
-                yRank: {
-    type: 'linear',
-    position: 'right',
-    reverse: true,
-    title: { 
-        display: true, 
-        text: '日 榜 排 名', 
-        color: '#aaa',
-        font: {
-            size: 14 // 已新增字體大小設定
-        }
-    },
-    ticks: { 
-        color: '#aaa', 
-        stepSize: 1, 
-        callback: val => '第 ' + val + ' 名' 
-    },
-    grid: { 
-        drawOnChartArea: false 
-    }
-},
-
-                x: {
-                    ticks: { color: '#aaa' },
-                    grid: { color: '#333' }
-                }
-            },
-}
-        
-    });
-
-// 2. 在 Chart 初始化後，新增此邏輯產生勾選框
-const legendContainer = document.getElementById('customLegend');
-legendContainer.innerHTML = ''; 
-
-trendChart.data.datasets.forEach((dataset, index) => {
-    const div = document.createElement('div');
-    div.style.cssText = "cursor: pointer; display: flex; align-items: center; color: #fff;";
-    
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.checked = trendChart.isDatasetVisible(index);
-    checkbox.style.marginRight = '8px';
-    
-    div.onclick = () => {
-        const isVisible = trendChart.isDatasetVisible(index);
-        isVisible ? trendChart.hide(index) : trendChart.show(index);
-        checkbox.checked = !isVisible;
-    };
-
-    div.appendChild(checkbox);
-    div.appendChild(document.createTextNode(dataset.label));
-    legendContainer.appendChild(div);
-});
-        }
-
-function updatePeriod(days) {
-    const buttons = document.querySelectorAll('.btn');
-    buttons.forEach(btn => btn.classList.remove('active'));
-    if (event && event.target) event.target.classList.add('active');
-    renderChart(days);
-}
-// 啟動流程
-init();
-</script>
-</body>
-</html>
