@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101318"><meta name="apple-mobile-web-app-capable" content="yes"><title>CORE / PUSH · 自訂訓練 V4.5</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101318"><meta name="apple-mobile-web-app-capable" content="yes"><title>CORE / PUSH · 自訂訓練 V4.6</title>
 <style>
 :root{color-scheme:dark;--bg:#101318;--panel:#1a1e25;--panel2:#222832;--line:#303640;--text:#f4f6f8;--muted:#aab3c0;--accent:#c8f66b;--blue:#8dc9ff;--orange:#ffc078;--danger:#ff9b9b;--shadow:0 12px 36px #0003}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;overscroll-behavior-y:none}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:inherit}button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.45;cursor:default}button{border:0}main{max-width:550px;margin:auto;padding:0 18px calc(104px + env(safe-area-inset-bottom));min-height:100dvh}header{padding:calc(18px + env(safe-area-inset-top)) 0 18px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:19px;font-weight:900;letter-spacing:1.4px}.brand b{color:var(--accent)}.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--muted);font-weight:700}.date{font-size:12px;color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.8px;line-height:1.25}h2{font-size:19px;line-height:1.35}h3{font-size:15px}.muted{color:var(--muted)}.small{font-size:12px}.section{margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}.mode{min-height:110px;text-align:left;padding:12px 9px;border:1px solid var(--line);border-radius:17px;background:var(--panel);display:flex;flex-direction:column;align-items:flex-start;gap:5px}.mode.active{border-color:var(--accent);background:#252f20}.mode .sym{font-size:22px;color:var(--accent);line-height:1.15}.mode strong{font-size:15px}.mode small{font-size:11px;color:var(--muted)}.summary{display:flex;gap:10px;align-items:center;margin-top:12px}.summary>div{flex:1}.big{font-size:26px;font-weight:800;letter-spacing:-.8px;font-variant-numeric:tabular-nums}.setting{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.setting:last-child{border-bottom:0;padding-bottom:0}.setting:first-child{padding-top:0}.step{display:flex;align-items:center;gap:9px;flex-shrink:0}.step button,.iconbtn{width:40px;height:40px;border-radius:12px;background:var(--panel2);font-size:22px;display:grid;place-items:center}.step output{min-width:51px;text-align:center;font-weight:750;font-variant-numeric:tabular-nums}.switch{width:49px;height:28px;border-radius:30px;background:#424b58;padding:3px;display:flex;align-items:center;flex-shrink:0}.switch:after{content:"";width:22px;height:22px;background:#e8edf3;border-radius:50%;transition:transform .15s}.switch[aria-checked=true]{background:var(--accent)}.switch[aria-checked=true]:after{transform:translateX(21px);background:#172012}.exercise{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0;padding-bottom:0}.exercise:first-child{padding-top:0}.num{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:var(--panel2);font-weight:700;color:var(--accent);flex-shrink:0}.exercise .desc{flex:1;min-width:0}.tag{font-size:11px;color:var(--muted);white-space:nowrap}.primary,.secondary,.ghost{min-height:50px;border-radius:15px;padding:12px 15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}.primary{background:var(--accent);color:#172012}.secondary{background:var(--panel2);border:1px solid var(--line)}.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.full{width:100%}.actions{display:flex;gap:10px}.actions>*{flex:1}.start{margin-top:17px;font-size:17px}.nav{position:fixed;bottom:0;left:0;right:0;background:#151920f5;border-top:1px solid var(--line);backdrop-filter:blur(14px);padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5}.nav-inner{max-width:550px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nav button{background:transparent;color:var(--muted);border-radius:12px;padding:7px 0;display:grid;justify-items:center;gap:2px;font-size:11px}.nav button[aria-current=page]{color:var(--accent);background:#252e24}.nav svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.view[hidden], [hidden]{display:none!important}.timer-top{display:flex;justify-content:space-between;align-items:center}.phase{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:1px}.phase:before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}.timer-card{text-align:center;margin-top:17px;padding:22px 15px}.timer-card.rest .phase{color:var(--blue)}.timer-card.warm .phase{color:var(--orange)}.timer-card h1{margin-top:9px;min-height:40px}.ring{position:relative;width:min(76vw,285px);aspect-ratio:1;margin:20px auto 12px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:8}.track{stroke:var(--panel2)}.arc{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .18s linear,stroke .2s}.rest .arc{stroke:var(--blue)}.warm .arc{stroke:var(--orange)}.ring-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}.clock{font-variant-numeric:tabular-nums;font-size:clamp(54px,16vw,74px);line-height:1.05;font-weight:850;letter-spacing:-3px}.progress{height:7px;background:var(--panel2);border-radius:20px;overflow:hidden;margin:9px 0}.progress>div{height:100%;background:var(--accent);border-radius:20px;transition:width .2s}.next{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.timer-controls{margin-top:17px}.timer-controls .primary{min-height:65px;font-size:19px}.timer-controls .secondary,.timer-controls .ghost{min-height:49px}.timer-controls .actions{margin-top:9px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}.stat{padding:15px;min-height:92px}.stat .big{margin-top:3px}.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel2);padding:4px;border-radius:12px;gap:3px;margin-top:15px}.seg button{border-radius:9px;min-height:37px;background:transparent;color:var(--muted);font-weight:650}.seg button.active{background:var(--accent);color:#172012}.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.dow{font-size:11px;color:var(--muted);padding:3px}.day{aspect-ratio:1;min-height:34px;background:transparent;border:1px solid transparent;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.2;position:relative}.day.today{border-color:#697582}.day.done{background:#293824;color:var(--accent)}.day.selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.day small{font-size:9px;line-height:1.1}.history-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border:0;padding-bottom:0}.delete{background:transparent;color:var(--danger);padding:10px;font-size:12px}.empty{padding:18px 0;text-align:center;color:var(--muted);font-size:13px}.breakdown{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{border:1px solid var(--line);border-radius:20px;padding:6px 10px;color:var(--muted);font-size:12px}.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;padding:11px 16px;border-radius:12px;background:#e5f0df;color:#1a2515;font-weight:650;z-index:10;box-shadow:var(--shadow);font-size:13px}.note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.7}.finish{padding:28px 16px;text-align:center;margin-top:18px}.finish .check{width:74px;height:74px;display:grid;place-items:center;background:#2d3c25;color:var(--accent);font-size:42px;border-radius:50%;margin:0 auto 18px}.finish h1{margin-bottom:10px}.finish .actions{margin-top:20px}@media(max-width:350px){main{padding-left:12px;padding-right:12px}.mode{padding:10px 6px}.mode strong{font-size:13px}.day{min-height:30px}.card{padding:13px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -46,11 +46,16 @@ Object.assign(moves,{
  highknees:['高抬腿','心肺／下肢','交替抬膝，保持軀幹直立，輕柔落地。']
 });
 Object.assign(moves,{hiitSquat:['深蹲','腿部','臀部向後坐，膝蓋朝腳尖方向，腳跟踩穩。'],hiitJack:['開合跳','全身有氧','腳掌輕落地、膝蓋微彎；也可改成左右跨步。'],hiitClimber:['登山跑','核心／有氧','手撐在肩下，交替收膝，骨盆保持穩定；每抬一側算一下。'],hiitKnee:['高抬腿','下肢／有氧','上身直立，交替抬膝，落地輕；每抬一側算一下。'],hiitPlank:['平板支撐','核心','手肘在肩下，腹部收緊，頭、背、臀維持一直線。']});
+Object.assign(moves,{
+ standingCrunch:['站姿腹部運動','腹部／核心','雙腳與肩同寬、膝蓋微彎，雙手置於耳側；吐氣收緊腹部，輕微向前捲起上身，再回正，不拉扯頸部。'],
+ kneeClap:['站姿提膝擊掌','腹部／心肺','站直，以左右交替提膝，在抬起的大腿下方雙手擊掌；放下腳後換邊，每側算一下。'],
+ wallSquat:['靠牆深蹲','臀腿','背部靠穩固牆面、腳掌踏穩並向前站，沿牆慢慢下蹲至舒適深度，再沿牆站起；膝蓋與腳尖同向。']
+});
 const hiitMotionAliases={hiitSquat:"squat",hiitJack:"jack",hiitClimber:"climber",hiitKnee:"highknees",hiitPlank:"plank"};
 // Small, locally drawn movement guide. All coordinates are in a 320 × 152 view.
 const STATIC_HOLDS=new Set(['plank']);
-const motionNames={crunch:'捲腹',reverse:'反向捲腹',dead:'死蟲式',bike:'自行車捲腹',heel:'仰臥摸腳跟',plank:'前臂棒式',push:'標準伏地挺身',knee:'跪姿伏地挺身',incline:'上斜伏地挺身',slow:'慢速伏地挺身',press:'站姿掌心互推',tap:'高棒式碰肩',jog:'節拍超慢跑',squat:'深蹲',jack:'開合跳',climber:'登山跑',highknees:'高抬腿'};
-const motionSynonyms={crunch:['腹部捲腹','crunch'],reverse:['反向卷腹','reverse crunch'],dead:['死蟲','dead bug'],bike:['自行車式捲腹','單車捲腹','bicycle crunch'],heel:['摸腳跟','腳跟觸碰','heel taps'],plank:['平板支撐','棒式','平板','前臂平板支撐','plank'],push:['伏地挺身','俯臥撐','push up','push-up','pushups'],knee:['跪姿俯臥撐','跪姿伏地挺身','knee push up'],incline:['上斜俯臥撐','斜板伏地挺身','incline push up'],slow:['慢速俯臥撐','slow push up'],press:['掌心互推','胸前掌心互推','palm press'],tap:['棒式碰肩','平板碰肩','碰肩平板','shoulder taps'],jog:['超慢跑','慢跑','節拍慢跑','超慢跑節拍器','slow jogging'],squat:['徒手深蹲','自重深蹲','squat','squats'],jack:['開合','jumping jack','jumping jacks'],climber:['登山者','登山式','登山跑步','mountain climber','mountain climbers'],highknees:['原地高抬腿','高抬膝','high knees']};
+const motionNames={crunch:'捲腹',reverse:'反向捲腹',dead:'死蟲式',bike:'自行車捲腹',heel:'仰臥摸腳跟',plank:'前臂棒式',push:'標準伏地挺身',knee:'跪姿伏地挺身',incline:'上斜伏地挺身',slow:'慢速伏地挺身',press:'站姿掌心互推',tap:'高棒式碰肩',jog:'節拍超慢跑',squat:'深蹲',jack:'開合跳',climber:'登山跑',highknees:'高抬腿',standingCrunch:'站姿腹部運動',kneeClap:'站姿提膝擊掌',wallSquat:'靠牆深蹲'};
+const motionSynonyms={crunch:['腹部捲腹','crunch'],reverse:['反向卷腹','reverse crunch'],dead:['死蟲','dead bug'],bike:['自行車式捲腹','單車捲腹','bicycle crunch'],heel:['摸腳跟','腳跟觸碰','heel taps'],plank:['平板支撐','棒式','平板','前臂平板支撐','plank'],push:['伏地挺身','俯臥撐','push up','push-up','pushups'],knee:['跪姿俯臥撐','跪姿伏地挺身','knee push up'],incline:['上斜俯臥撐','斜板伏地挺身','incline push up'],slow:['慢速俯臥撐','slow push up'],press:['掌心互推','胸前掌心互推','palm press'],tap:['棒式碰肩','平板碰肩','碰肩平板','shoulder taps'],jog:['超慢跑','慢跑','節拍慢跑','超慢跑節拍器','slow jogging'],squat:['徒手深蹲','自重深蹲','squat','squats'],jack:['開合','jumping jack','jumping jacks'],climber:['登山者','登山式','登山跑步','mountain climber','mountain climbers'],highknees:['原地高抬腿','高抬膝','high knees'],standingCrunch:['站姿捲腹','站立捲腹','standing crunch'],kneeClap:['提膝擊掌','站姿抬膝擊掌','standing knee clap'],wallSquat:['靠牆蹲','靠牆動態深蹲','wall squat']};
 const normalizeMotionName=name=>String(name??'').normalize('NFKC').toLowerCase().replace(/[\s\-·_()（）]/g,'');
 const motionByName=new Map(Object.entries(motionNames).flatMap(([key,name])=>[name,...(motionSynonyms[key]||[])].map(n=>[normalizeMotionName(n),key])));
 for(const [key,alias] of Object.entries(hiitMotionAliases))motionByName.set(normalizeMotionName(moves[key][0]),alias);
@@ -75,7 +80,7 @@ function bend(a,b,l1,l2,side=1){
  const ux=dx/dist,uy=dy/dist,base=(l1*l1-l2*l2+d*d)/(2*d),offset=Math.sqrt(Math.max(0,l1*l1-base*base))*side;
  return pt(a[0]+ux*base-uy*offset,a[1]+uy*base+ux*offset)
 }
-const MOTION_VIEW={heel:'俯視',press:'正面',jack:'正面',tap:'斜側面',squat:'側面',jog:'側面',highknees:'側面'};
+const MOTION_VIEW={heel:'俯視',press:'正面',jack:'正面',tap:'斜側面',squat:'側面',jog:'側面',highknees:'側面',standingCrunch:'側面',kneeClap:'正面',wallSquat:'側面'};
 function motionViewLabel(key){return MOTION_VIEW[key]||'側面'}
 function exercisePose(key,t){
  t=((t%1)+1)%1;const u=(1-Math.cos(t*2*Math.PI))/2,v=Math.sin(t*2*Math.PI),pos=Math.max(0,v),neg=Math.max(0,-v);
@@ -169,6 +174,31 @@ function exercisePose(key,t){
   const shoulder=pt(160,44),hip=pt(160,85),head=pt(160,22),nearS=add(shoulder,-16,0),farS=add(shoulder,16,0),nearP=add(hip,-10,0),farP=add(hip,10,0);
   return P(head,shoulder,hip,pt(123+10*u,67),pt(157,60),pt(197-10*u,67),pt(163,60),pt(144,108),pt(142,130),pt(176,108),pt(178,130),{nearS,farS,nearP,farP,view:'front',area:'chest',press:u,ground,feetFace:0})
  }
+ if(key==='standingCrunch'){
+  // Side view: abdominal flexion with stable feet and soft knees.
+  const hip=pt(151,76),farP=add(hip,5,-3),foot=pt(151,130),foot2=pt(159,127);
+  const angle=rad(-89+37*u),shoulder=vector(hip,37,angle),farS=add(shoulder,5,-3),head=vector(shoulder,20,angle);
+  const knee=bend(hip,foot,28,28,-1),knee2=bend(farP,foot2,28,28,-1);
+  const hand=add(head,-4,4),hand2=add(hand,5,-3),elbow=add(shoulder,23,1),elbow2=add(elbow,4,-4);
+  return P(head,shoulder,hip,elbow,hand,elbow2,hand2,knee,foot,knee2,foot2,{farS,farP,area:'core',view:'side',ground,feetFace:1});
+ }
+ if(key==='kneeClap'){
+  // One knee and one clap per beat, the other foot remains in contact.
+  const q=pos+neg,hip=pt(160,76),shoulder=pt(160,39+3*q),head=pt(160,18+3*q);
+  const nearS=add(shoulder,-15,0),farS=add(shoulder,15,0),nearP=add(hip,-8,0),farP=add(hip,8,0);
+  const k=mix(pt(148,103),pt(143,67),pos),f=mix(pt(148,130),pt(145,95),pos);
+  const k2=mix(pt(172,103),pt(177,67),neg),f2=mix(pt(172,130),pt(175,95),neg);
+  const clapX=160-17*v,clapY=83,hand=mix(pt(129,81),pt(clapX-2,clapY),q),hand2=mix(pt(191,81),pt(clapX+2,clapY),q);
+  const elbow=mix(pt(132,61),pt(124+9*neg,65),q),elbow2=mix(pt(188,61),pt(196-9*pos,65),q);
+  return P(head,shoulder,hip,elbow,hand,elbow2,hand2,k,f,k2,f2,{nearS,farS,nearP,farP,area:'core',view:'front',ground,feetFace:0,clap:q>.85?pt(clapX,clapY):null});
+ }
+ if(key==='wallSquat'){
+  // Back slides vertically along the wall; feet remain fixed in front.
+  const hip=pt(139,76+23*u),farP=add(hip,4,-3),shoulder=add(hip,0,-37),farS=add(shoulder,5,-3),head=add(shoulder,2,-20);
+  const foot=pt(163,130),foot2=pt(169,127),knee=bend(hip,foot,31,31,-1),knee2=bend(farP,foot2,31,31,-1);
+  const elbow=vector(shoulder,23,rad(64-8*u)),hand=vector(elbow,22,rad(28-20*u)),elbow2=add(elbow,5,-3),hand2=add(hand,5,-3);
+  return P(head,shoulder,hip,elbow,hand,elbow2,hand2,knee,foot,knee2,foot2,{farS,farP,area:'legs',view:'side',ground,feetFace:1,wall:129});
+ }
  if(key==='squat'){
   // Feet stay fixed. The hip sits rearward, knees bend forward and
   // the torso tilts only as much as needed to balance the centre of mass.
@@ -217,6 +247,7 @@ function paintExercise(canvas,key,t){
  const faint='#43515d',near='#d6e2e8',far='#78909d',accent='#c8f66b',body='#b6c9d5',shoe='#cfdce2';
  if(p.view==='overhead'){c.fillStyle='#232d35';c.fillRect(96,7,128,137);c.strokeStyle=faint;c.lineWidth=1;c.strokeRect(96,7,128,137)}
  else{line([pt(38,p.ground),pt(282,p.ground)],faint,1.7)}
+ if(p.wall!=null){c.fillStyle='#27323c';c.fillRect(p.wall-12,7,12,p.ground-7);line([pt(p.wall,7),pt(p.wall,p.ground)],far,3);for(let y=18;y<p.ground;y+=18)line([pt(p.wall-11,y+6),pt(p.wall-2,y-3)],faint,1.3)}
  if(p.bench){line([pt(196,85),pt(268,85)],far,6);line([pt(207,89),pt(207,135)],faint,5);line([pt(258,89),pt(258,135)],faint,5)}
  const ns=p.nearS||p.s,fs=p.farS||add(p.s,5,-3),np=p.nearP||p.p,fp=p.farP||add(p.p,4,-3);
  const feet=(p1,color,farSide=false)=>{
@@ -248,14 +279,15 @@ function paintExercise(canvas,key,t){
  dot(p.e,3,near);dot(p.k,3,near);
  if(front){dot(p.e2,3,near);dot(p.k2,3,near)}
  if(p.press!=null){dot(pt(160,60),4+2*p.press,accent)}
+ if(p.clap){dot(p.clap,4,accent)}
 }
 
 // Auto interval = one repetition (running motions alternate left/right over two beats).
 function motionCycle(p){
  if(STATIC_HOLDS.has(p.motion))return Infinity;
- if(p.kind==='auto')return p.interval*1000*(['jog','highknees','climber','tap','bike','heel'].includes(p.motion)?2:1);
+ if(p.kind==='auto')return p.interval*1000*(['jog','highknees','climber','tap','bike','heel','kneeClap'].includes(p.motion)?2:1);
  if(p.motion==='jog'&&p.bpm)return 120000/p.bpm;
- return {jog:700,highknees:1200,climber:1500,slow:5000,press:4000,plank:Infinity,jack:2000}[p.motion]||3000;
+ return {jog:700,highknees:1200,climber:1500,slow:5000,press:4000,plank:Infinity,jack:2000,standingCrunch:3000,kneeClap:4000,wallSquat:4000}[p.motion]||3000;
 }
 function renderMotion(s,p){
  $('timerPreview').hidden=p.type!=='work';
@@ -331,7 +363,7 @@ function restSeconds(x,s=settings){return x.amount==null?s.rest:x.amount}
 function libraryEntries(){
  const seen=new Set();return Object.entries(moves).filter(([key,[name]])=>{if(seen.has(name))return false;seen.add(name);return true});
 }
-function presetItem(key){let [name,area,tip]=moves[key];return {id:uid(),key,name,area,tip,kind:'time',amount:key==='jog'?600:null,bpm:key==='jog'?180:null}}
+function presetItem(key){let [name,area,tip]=moves[key];const count=['standingCrunch','kneeClap','wallSquat'].includes(key);return {id:uid(),key,name,area,tip,kind:count?'auto':'time',amount:count?20:key==='jog'?600:null,bpm:key==='jog'?180:null}}
 function defaultList(mode){const plan=plans[mode];return plan.list.map((key,i)=>{const item=presetItem(key),target=plan.targets?.[i];if(target)[item.kind,item.amount]=target;return item})}
 function cleanItem(x){if(!x||typeof x.name!=='string'||!x.name.trim())return null;if(isRestItem(x))return {...restItem(),id:typeof x.id==='string'&&x.id?x.id:uid(),amount:x.amount==null||String(x.amount).trim()===''?null:clampInt(x.amount,1,7200,settings.rest)};let key=Object.hasOwn(moves,x.key)?x.key:'custom',kind=isCountKind(x.kind)?x.kind:'time';return {id:typeof x.id==='string'&&x.id?x.id:uid(),key,name:x.name.trim().slice(0,50),area:String(x.area||'自訂').slice(0,50),tip:String(x.tip||'').slice(0,150),kind,amount:x.amount==null&&kind==='time'&&key!=='jog'?null:clampInt(x.amount,1,isCountKind(kind)?999:7200,isCountKind(kind)?12:key==='jog'?600:30),interval:intervalOf(x.interval),motion:motionKey(x),bpm:key==='jog'?clampInt(x.bpm,60,220,180):null}}
 let savedLists=load('corepush.plans.v2',{}),lists={};for(let mode of Object.keys(plans)){lists[mode]=Array.isArray(savedLists?.[mode])?savedLists[mode].map(cleanItem).filter(Boolean):defaultList(mode)}
